@@ -1,0 +1,77 @@
+system
+ host-name             controller-3
+ system-ip             203.203.203.3
+ site-id               203
+ admin-tech-on-failure
+ no vrrp-advt-with-phymac
+ sp-organization-name  cloud2
+ organization-name     cloud2
+ vbond 39.1.255.2
+ aaa
+  auth-order      local radius tacacs
+  usergroup basic
+   task system read
+   task interface read
+  !
+  usergroup netadmin
+  !
+  usergroup operator
+   task system read
+   task interface read
+   task policy read
+   task routing read
+   task security read
+  !
+  usergroup tenantadmin
+  !
+  user admin
+   password $6$6769062804c36372$ZWr2zP7nJJ7s1B3lS3IIboepUiYocq1fEn0oeWEYvmt4cqoo8bAhhkL7hWbIQXudgXad9HksPgGjb1bRdlMVP1
+  !
+  ciscotacro-user true
+  ciscotacrw-user true
+ !
+ logging
+  disk
+   enable
+  !
+ !
+ ntp
+  parent
+   enable
+   stratum 5
+  exit
+  server 0.uk.pool.ntp.org
+   version 4
+  exit
+ !
+!
+omp
+ no shutdown
+ filter-route
+  no outbound affinity-group-preference
+  no outbound tloc-color
+ exit
+ graceful-restart
+ outbound-policy-caching
+!
+vpn 0
+ dns 192.168.53.1 primary
+ interface eth0
+  ip address 71.2.255.1/30
+  ipv6 dhcp-client
+  tunnel-interface
+   allow-service all
+   allow-service dhcp
+   allow-service dns
+   allow-service icmp
+   no allow-service sshd
+   no allow-service netconf
+   no allow-service ntp
+   no allow-service stun
+  !
+  no shutdown
+ !
+ ip route 0.0.0.0/0 71.2.255.2
+!
+vpn 512
+!

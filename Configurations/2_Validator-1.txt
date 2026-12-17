@@ -1,0 +1,76 @@
+system
+ host-name               validator1
+ system-ip               101.101.101.2
+ site-id                 101
+ admin-tech-on-failure
+ no route-consistency-check
+ no vrrp-advt-with-phymac
+ sp-organization-name    cloud2
+ organization-name       cloud2
+ vbond 39.1.255.2 local
+ aaa
+  auth-order      local radius tacacs
+  usergroup basic
+   task system read
+   task interface read
+  !
+  usergroup netadmin
+  !
+  usergroup operator
+   task system read
+   task interface read
+   task policy read
+   task routing read
+   task security read
+  !
+  usergroup tenantadmin
+  !
+  user admin
+   password $6$8db0830401b8a199$PoDi74c8Ft.UkoNAheZ5/eZ7ZZ62gFVyWKYG4uz7XX89k9bjxwev3QxPVPsKeqhiLxFI7GDwQjLEtEBGqwHnQ1
+  !
+  ciscotacro-user true
+  ciscotacrw-user true
+ !
+ logging
+  disk
+   enable
+  !
+ !
+ ntp
+  parent
+   enable
+   stratum 5
+  exit
+  server 0.uk.pool.ntp.org
+   version 4
+  exit
+ !
+!
+omp
+ no shutdown
+ graceful-restart
+!
+vpn 0
+ dns 192.168.53.1 primary
+ interface ge0/0
+  ip address 39.1.255.2/24
+  tunnel-interface
+   encapsulation ipsec
+   allow-service all
+   no allow-service bgp
+   allow-service dhcp
+   allow-service dns
+   allow-service icmp
+   no allow-service sshd
+   no allow-service netconf
+   no allow-service ntp
+   no allow-service ospf
+   no allow-service stun
+   allow-service https
+  !
+  no shutdown
+ !
+ ip route 0.0.0.0/0 39.1.255.254
+!
+vpn 512
+!
