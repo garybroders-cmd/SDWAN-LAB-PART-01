@@ -1,2 +1,4 @@
-# SDWAN-LAB-PART-01
-Cisco SDWAN Lab Part 1 with documentation.  Workstations accesse WEBSITE 1 and 2 using a NGNX LB. This is hosted by a raspberry pi 5 configured in docker mode.
+# CISCO SDWAN LAB | PART-01
+
+Building a Multi-Site SD-WAN Network with Docker, NGINX and Raspberry Pi 5
+
